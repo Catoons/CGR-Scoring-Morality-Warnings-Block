@@ -1,0 +1,12 @@
+.cgr-scoring-block {
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+    border: 3px solid #000;
+    padding: 0 20px;
+    background-color: #ffd703;
+}
+
+.cgr-scoring-block .cgr-scoring-heading {
+    font-size: 20px;
+}
