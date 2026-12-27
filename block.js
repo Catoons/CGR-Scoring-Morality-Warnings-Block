@@ -54,44 +54,6 @@
         );
     }
 
-    // The pre-1.4 save() output, so existing posts migrate silently.
-    // Variants cover posts where KSES stripped some inline style properties.
-    function legacySave(extraStyle) {
-        return ({ attributes }) => {
-            const heading = { style: { fontSize: '20px' } };
-            return el(
-                'div',
-                {
-                    style: Object.assign({}, extraStyle, {
-                        border: '3px solid black',
-                        padding: '0px 20px',
-                        backgroundColor: '#ffd703',
-                    }),
-                },
-                el('p', heading,
-                    el('strong', {}, 'Scoring: '),
-                    el('strong', {}, el('span', {}, attributes.scoring || '##')),
-                    el('strong', {}, el('span', {}, '%'))
-                ),
-                el('p', {},
-                    el(RichText.Content, {
-                        tagName: 'span',
-                        value: attributes.scoringDescription || 'Category: #/5',
-                    })
-                ),
-                el('p', heading, el('strong', {}, 'Morality/Parental Warnings')),
-                el('p', {},
-                    el(RichText.Content, {
-                        tagName: 'span',
-                        value: attributes.moralityDescription || 'Violence, Sex/Nudity, Magic/Occult, Language, etc.',
-                    })
-                )
-            );
-        };
-    }
-
-    const legacy = (extraStyle) => ({ attributes, save: legacySave(extraStyle) });
-
     registerBlockType('custom/morality-warnings-block', {
         title: 'CGR Scoring & Morality Warnings',
         icon,
@@ -133,10 +95,5 @@
             )
         ),
         save,
-        deprecated: [
-            legacy({ whiteSpace: 'normal', wordWrap: 'break-word' }),
-            legacy({ whiteSpace: 'normal' }),
-            legacy({}),
-        ],
     });
 })(window.wp);
