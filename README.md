@@ -1,1 +1,1 @@
-Releases are versions that have been pushed to the site.
+Releases are versions that have been pushed to the site. The format is: `<year>.<release#>`. So, if the first release were in 2026, the version would be `2026.1`. If the second release were in 2027, the version would be `2027.2`.
